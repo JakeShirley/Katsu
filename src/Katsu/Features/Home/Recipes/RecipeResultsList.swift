@@ -241,6 +241,7 @@ struct RecipeResultsList<Header: View>: View {
             ForEach(visibleRecipes) { recipe in
                 NavigationLink {
                     RecipeDetailView(recipe: recipe)
+                        .id(recipe.slug)
                 } label: {
                     RecipeRow(recipe: recipe, profileID: env.activeProfile?.id, serverURL: env.activeProfile?.serverURL)
                 }
@@ -350,6 +351,7 @@ struct RecipeResultsList<Header: View>: View {
     private func feedCard(for recipe: MealieRecipeSummary) -> some View {
         NavigationLink {
             RecipeDetailView(recipe: recipe)
+                .id(recipe.slug)
         } label: {
             RecipeRow(
                 recipe: recipe,
