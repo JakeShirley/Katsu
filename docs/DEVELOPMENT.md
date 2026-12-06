@@ -259,6 +259,13 @@ geometry, not size classes:
   device is flat open, the system clamps the sidebar to about a third of the
   display, so sidebar rows must reflow rather than truncate (`RecipeRow`
   uses `ViewThatFits` for its metadata).
+  Recipe navigation destinations in both the grouped list and card feed
+  are keyed by recipe slug so switching recipes resets detail, rating,
+  serving, and loading state instead of retaining the previous selection.
+  Regression-check opening A, then B, then A again, both by returning to
+  the feed on iPhone 17 and by selecting directly in a wide sidebar;
+  confirm the title, ingredients, rating, and servings belong to the
+  selected recipe, including when switching while a detail request loads.
 - Fold: the app root's `.tracksDeviceFold()` reads SwiftUI's iOS 27.1
   `reservedRegions(kind: .division)` and publishes the hinge as the
   `\.deviceFold` environment value (a `DeviceFold` with a global frame and
